@@ -471,7 +471,7 @@ void FileDetailsView::showDetails( PkgInfo * pkg )
 	return;
     }
 
-    if ( pkg->url() == "Pkg:/" )
+    if ( pkg->url() == "pkg:/" )
     {
 	showPkgSummary( pkg );
 	return;
@@ -540,7 +540,7 @@ void FileDetailsView::showPkgSummary( PkgInfo * pkg )
 	return;
     }
 
-    if ( pkg->url() != "Pkg:/" )
+    if ( pkg->url() != "pkg:/" )
     {
 	showDetails( pkg );
 	return;

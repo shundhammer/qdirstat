@@ -16,12 +16,10 @@ using namespace QDirStat;
 
 PkgFilter::PkgFilter( const QString & pattern,
                       FilterMode      filterMode ):
-    SearchFilter( pattern,
+    SearchFilter( normalizedPattern( pattern ),
                   filterMode,
                   StartsWith )  // defaultFilterMode
 {
-    normalizePattern();
-
     if ( _filterMode == Auto )
         guessFilterMode();
 
@@ -32,27 +30,30 @@ PkgFilter::PkgFilter( const QString & pattern,
 }
 
 
-void PkgFilter::normalizePattern()
+QString PkgFilter::normalizedPattern( const QString & oldPattern ) const
 {
-    QString oldPattern = _pattern;
-    _pattern = QRegExp( "^Pkg:/*", Qt::CaseInsensitive ).removeIn( _pattern );
-    _pattern = QRegExp( "/.*$" ).removeIn( _pattern );
+    QString pattern = oldPattern;
+    pattern = QRegExp( "^pkg:/*", Qt::CaseInsensitive ).removeIn( pattern );
+    pattern = QRegExp( "/.*$" ).removeIn( pattern );
 
-    if ( _pattern != oldPattern )
+    if ( pattern != oldPattern )
     {
-        logInfo() << "Normalizing pkg pattern to \"" << _pattern << "\"" << endl;
-        _regexp.setPattern( _pattern );
+        logInfo() << "Normalizing pkg pattern \"" << oldPattern
+                  <<  "\" to \"" << pattern << "\""
+                  << endl;
     }
+
+    return pattern;
 }
 
 
 bool PkgFilter::isPkgUrl( const QString & url )
 {
-    return url.startsWith( "Pkg:", Qt::CaseInsensitive );
+    return url.startsWith( "pkg:", Qt::CaseInsensitive );
 }
 
 
 QString PkgFilter::url() const
 {
-    return QString( "Pkg:/%1" ).arg( _pattern );
+    return QString( "pkg:/%1" ).arg( _pattern );
 }

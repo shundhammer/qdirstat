@@ -115,7 +115,7 @@
              </sizepolicy>
             </property>
             <property name="text">
-             <string>&amp;Pkg:/</string>
+             <string>&amp;pkg:/</string>
             </property>
             <property name="buddy">
              <cstring>pkgPatternField</cstring>

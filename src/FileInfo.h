@@ -172,7 +172,7 @@ namespace QDirStat
 	 * to. This is the path that can be used to find this object in the
 	 * filesystem.
 	 *
-	 * url()  might return	"Pkg:/chromium-browser/usr/lib/chromium/foo.z"
+	 * url()  might return	"pkg:/chromium-browser/usr/lib/chromium/foo.z"
 	 * path() returns just	"/usr/lib/chromium/foo.z"
 	 *
 	 * Like url(), this is somewhat expensive since it recurses up the

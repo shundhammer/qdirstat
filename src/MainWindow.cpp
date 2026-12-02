@@ -729,7 +729,7 @@ void MainWindow::readPkg( const PkgFilter & pkgFilter )
 {
     logInfo() << "URL: " << pkgFilter.url() << endl;
 
-    _futureSelection.setUrl( "Pkg:/" );
+    _futureSelection.setUrl( "pkg:/" );
     updateWindowTitle( pkgFilter.url() );
     _ui->breadcrumbNavigator->clear();
     _ui->fileDetailsView->clear();

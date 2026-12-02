@@ -30,10 +30,10 @@ namespace QDirStat
          * filter mode. If the pattern is a package URL (i.e. if it starts with
          * "Pkg:" or "pkg:"), use only the relevant part of the URL:
          *
-         * "Pkg:wantedPkg"        -> "wantedPkg"
-         * "Pkg:/wantedPkg"       -> "wantedPkg"
-         * "Pkg:/wantedPkg/foo"   -> "wantedPkg"
-         * "Pkg:/wanted*Pkg/foo"  -> "wanted*Pkg"
+         * "pkg:wantedPkg"        -> "wantedPkg"
+         * "pkg:/wantedPkg"       -> "wantedPkg"
+         * "pkg:/wantedPkg/foo"   -> "wantedPkg"
+         * "pkg:/wanted*Pkg/foo"  -> "wanted*Pkg"
          *
          * Filter mode "Auto" tries to guess a useful mode from the relevant
          * part of the URL:
@@ -43,24 +43,24 @@ namespace QDirStat
          * - If it contains "*" wildcard characters, it uses "Wildcard".
          * - If it contains ".*" or "^" or "$", it uses "RegExp".
          * - If it starts with "=", it uses "ExactMatch".
-         * - If it's empty (i.e. just "Pkg:/"), it uses "SelectAll".
+         * - If it's empty (i.e. just "pkg:/"), it uses "SelectAll".
          **/
         PkgFilter( const QString & pattern,
                    FilterMode      filterMode = Auto );
 
         /**
-         * Check if a URL is a package URL, i.e. if it starts with "Pkg:" or
+         * Check if a URL is a package URL, i.e. if it starts with "pkg:" or
          * "pkg:".
          **/
         static bool isPkgUrl( const QString & url );
 
         /**
-         * Return the pattern without the leading "Pkg:/".
+         * Return the pattern without the leading "pkg:/".
          **/
         const QString & pattern() const { return _pattern; }
 
         /**
-         * Return the package URL including the leading "Pkg:/".
+         * Return the package URL including the leading "pkg:/".
          **/
         QString url() const;
 
@@ -68,10 +68,10 @@ namespace QDirStat
     protected:
 
         /**
-         * Normalize the pattern, i.e. remove any leading "Pkg:" or "Pkg:/" and
-         * any trailing part after any slashes.
+         * Normalize the pattern, i.e. remove any leading "pkg:" or "Pkg:/" and
+         * any trailing part after any slashes, and return it.
          **/
-        void normalizePattern();
+        QString normalizedPattern( const QString & pattern ) const;
 
     };  // class PkgFilter
 

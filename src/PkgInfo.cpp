@@ -73,13 +73,13 @@ QString PkgInfo::url() const
     if ( isPkgUrl( name ) )
         name = "";
 
-    return QString( "Pkg:/%1" ).arg( name );
+    return QString( "pkg:/%1" ).arg( name );
 }
 
 
 bool PkgInfo::isPkgUrl( const QString & url )
 {
-    return url.startsWith( "Pkg:" );
+    return url.startsWith( "pkg:", Qt::CaseInsensitive );
 }
 
 
