@@ -10,7 +10,7 @@ Target Platforms: Linux, BSD, Unix-like systems; macOS
 
 License: GPL V2
 
-Updated: 2026-11-26
+Updated: 2026-12-11
 
 
 ## Screenshot
@@ -1115,8 +1115,7 @@ called it WinDirStat.
 
 ### openSUSE / SUSE Linux Enterprise
 
-QDirStat packages for openSUSE Tumbleweed / Leap 15.x and SLE (15, 12)
-(_Notice that Leap 15.3 is wrongly sorted into the SLE category, not openSUSE as it should_):
+QDirStat packages for openSUSE Tumbleweed / Slowroll / Leap 16.x
 
 - Download page for the [**latest stable release**](https://software.opensuse.org/download/package?project=home:shundhammer:qdirstat-stable&package=qdirstat)
 
