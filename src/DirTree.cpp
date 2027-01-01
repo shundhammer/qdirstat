@@ -232,6 +232,10 @@ void DirTree::refresh( DirInfo * subtree )
     {
 	// logDebug() << "Refreshing subtree " << subtree << endl;
 
+	// If this is called while still reading, there may be pending read
+	// jobs for directories that are about to be deleted.
+	_jobQueue.killAll( subtree );
+
 	clearSubtree( subtree );
 
 	subtree->reset();
